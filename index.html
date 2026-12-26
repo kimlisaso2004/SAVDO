@@ -27,6 +27,8 @@ button{cursor:pointer;background:#0f6b4f;color:#fff;border:0}
 button.sec{background:#e7eeeb;color:#17211d}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef1f0}
 .warn{color:#a35a00}.bad{color:#b3261e}
+.tile{text-align:left;padding:12px}
+[hidden]{display:none!important}
 dialog{border:0;border-radius:12px;padding:16px;width:min(92vw,420px)}
 dialog textarea{width:100%;height:140px;font:13px monospace;margin-bottom:8px}
 dialog input{margin-bottom:8px}
@@ -42,8 +44,8 @@ dialog input{margin-bottom:8px}
 <script>
 const KEY='savdo-proto-v1';
 const L={
-ru:{tgold:'Обновите Telegram: эта версия не умеет сохранять данные.',loadfail:'Не удалось загрузить данные из Telegram.',retry:'Повторить',tgnote:'Данные хранятся в облаке Telegram вашего аккаунта.',used:'Занято места',full:'Хранилище заполнено. Последние изменения не сохранены.',copy:'Скопируйте весь этот текст и сохраните в надёжном месте.',paste:'Вставьте сюда текст копии.',login:'Логин',pass:'Пароль (не меньше 8 знаков)',enter:'Войти',reg:'Создать кабинет',out:'Выйти',cab:'Личный кабинет',wrong:'Неверный логин или пароль',taken:'Такой логин уже занят',short:'Логин от 3 знаков, пароль от 8',wait:'Слишком много попыток. Подождите 5 минут',offline:'Нет связи. Изменения ещё не сохранены — не закрывайте страницу.',conflict:'Данные изменены на другом устройстве. Они загружены заново — повторите последнюю операцию.',srvnote:'Данные сохраняются на сервере в вашем кабинете.',backup:'Резервная копия',bsave:'Сохранить копию в файл',bload:'Восстановить из файла',blast:'Последняя копия',never:'ещё не делали',bq:'Заменить все текущие данные данными из файла?',bbad:'Это не файл копии SAVDO AI',hist:'История закупок и оплат',debts:'Долги',supplier:'Поставщик',paid:'Оплачено, сум (пусто — оплачено полностью)',owe:'Долг поставщикам',needSup:'Укажите поставщика, чтобы записать долг',pay:'Оплатить',payq:'Сколько оплачиваете?',over:'Сумма больше долга или указана неверно',bought:'Куплено',paidw:'оплачено',home:'Главная',sale:'Продажа',goods:'Товары',stock:'Приход',exp:'Расходы',rev:'Выручка сегодня',gross:'Валовая прибыль',spent:'Расходы сегодня',oper:'Операционная прибыль',count:'Продаж сегодня',low:'Заканчиваются',expiring:'Сроки годности (30 дней)',none:'Пока ничего нет',last:'Последние продажи',ret:'Возврат',returned:'возвращено',find:'Название или штрихкод',add:'Добавить',cart:'Чек',total:'Итого',cash:'Наличными (остальное картой)',confirm:'Подтвердить продажу',newp:'Новый товар',name:'Название',code:'Штрихкод',unit:'Единица',price:'Цена продажи, сум',min:'Минимальный остаток',save:'Сохранить',left:'Остаток',product:'Товар',qty:'Количество',cost:'Закупочная цена за единицу, сум',until:'Годен до (если есть)',receive:'Принять товар',writeoff:'Списать',writeq:'Сколько списать из этой партии?',batches:'Партии',cat:'Категория расхода',sum:'Сумма, сум',addexp:'Записать расход',demo:'Заполнить примером',reset:'Удалить все данные',resetq:'Удалить все данные этого прототипа? Вернуть их нельзя.',retq:'Оформить возврат всей продажи?',bad:'Проверьте заполнение полей',noStock:'Недостаточно годного товара на складе',done:'Готово',dup:'Такой штрихкод уже есть',nf:'Товар не найден',losses:'Списания сегодня',pc:'шт',kg:'кг',l:'л',expired:'просрочено',note:'Прототип: данные хранятся только в этом браузере.',rent:'Аренда',salary:'Зарплата',util:'Коммунальные',transport:'Транспорт',other:'Другое',card:'картой',cashw:'наличными'},
-uz:{tgold:'Telegramni yangilang: bu versiya ma’lumotni saqlay olmaydi.',loadfail:'Ma’lumotni Telegramdan yuklab bo‘lmadi.',retry:'Qayta urinish',tgnote:'Ma’lumot Telegram hisobingiz bulutida saqlanadi.',used:'Band joy',full:'Xotira to‘ldi. Oxirgi o‘zgarishlar saqlanmadi.',copy:'Bu matnni to‘liq nusxalab, ishonchli joyda saqlang.',paste:'Nusxa matnini shu yerga qo‘ying.',login:'Login',pass:'Parol (kamida 8 belgi)',enter:'Kirish',reg:'Kabinet yaratish',out:'Chiqish',cab:'Shaxsiy kabinet',wrong:'Login yoki parol noto‘g‘ri',taken:'Bu login band',short:'Login 3 belgidan, parol 8 belgidan',wait:'Urinishlar juda ko‘p. 5 daqiqa kuting',offline:'Aloqa yo‘q. O‘zgarishlar hali saqlanmadi — sahifani yopmang.',conflict:'Ma’lumot boshqa qurilmada o‘zgargan. Qayta yuklandi — oxirgi amalni takrorlang.',srvnote:'Ma’lumot serverdagi kabinetingizda saqlanadi.',backup:'Zaxira nusxa',bsave:'Nusxani faylga saqlash',bload:'Fayldan tiklash',blast:'Oxirgi nusxa',never:'hali olinmagan',bq:'Hozirgi barcha ma’lumot fayldagisi bilan almashtirilsinmi?',bbad:'Bu SAVDO AI nusxa fayli emas',hist:'Xarid va to‘lovlar tarixi',debts:'Qarzlar',supplier:'Yetkazib beruvchi',paid:'To‘langan, so‘m (bo‘sh — to‘liq to‘langan)',owe:'Yetkazib beruvchilarga qarz',needSup:'Qarzni yozish uchun yetkazib beruvchini kiriting',pay:'To‘lash',payq:'Qancha to‘laysiz?',over:'Summa qarzdan katta yoki noto‘g‘ri',bought:'Xarid',paidw:'to‘langan',home:'Bosh sahifa',sale:'Sotuv',goods:'Mahsulotlar',stock:'Kirim',exp:'Xarajatlar',rev:'Bugungi tushum',gross:'Yalpi foyda',spent:'Bugungi xarajat',oper:'Operatsion foyda',count:'Bugungi sotuvlar',low:'Tugayapti',expiring:'Yaroqlilik muddati (30 kun)',none:'Hozircha hech narsa yo‘q',last:'Oxirgi sotuvlar',ret:'Qaytarish',returned:'qaytarilgan',find:'Nomi yoki shtrix-kod',add:'Qo‘shish',cart:'Chek',total:'Jami',cash:'Naqd (qolgani kartadan)',confirm:'Sotuvni tasdiqlash',newp:'Yangi mahsulot',name:'Nomi',code:'Shtrix-kod',unit:'Birlik',price:'Sotuv narxi, so‘m',min:'Minimal qoldiq',save:'Saqlash',left:'Qoldiq',product:'Mahsulot',qty:'Miqdori',cost:'Bir birlik xarid narxi, so‘m',until:'Yaroqlilik muddati (bo‘lsa)',receive:'Qabul qilish',writeoff:'Hisobdan chiqarish',writeq:'Bu partiyadan qancha chiqariladi?',batches:'Partiyalar',cat:'Xarajat turi',sum:'Summa, so‘m',addexp:'Xarajatni yozish',demo:'Namuna bilan to‘ldirish',reset:'Barcha ma’lumotni o‘chirish',resetq:'Prototipdagi barcha ma’lumot o‘chirilsinmi? Qaytarib bo‘lmaydi.',retq:'Butun sotuv qaytarilsinmi?',bad:'Maydonlarni tekshiring',noStock:'Omborda yaroqli mahsulot yetarli emas',done:'Tayyor',dup:'Bu shtrix-kod mavjud',nf:'Mahsulot topilmadi',losses:'Bugungi yo‘qotishlar',pc:'dona',kg:'kg',l:'l',expired:'muddati o‘tgan',note:'Prototip: ma’lumot faqat shu brauzerda saqlanadi.',rent:'Ijara',salary:'Ish haqi',util:'Kommunal',transport:'Transport',other:'Boshqa',card:'karta',cashw:'naqd'}
+ru:{buy:'Купили за (за единицу), сум',markup:'Ваша наценка сверху, сум',nowq:'Сколько получили сейчас (можно 0)',add1:'Добавить новый товар',newbtn:'+ Новый товар',empty:'Товаров пока нет. Нажмите «+ Новый товар».',tap:'Нажмите на товар, чтобы добавить в чек',search:'Поиск по названию или штрихкоду',howq:'Сколько продаёте?',chprice:'Изменить цену',newprice:'Новая цена продажи, сум',bought1:'купили',plus:'наценка',sells:'продаём',h_sale:'Нажимайте на товары, проверьте чек и подтвердите продажу.',h_goods:'Здесь вы добавляете свои товары и видите наценку.',h_stock:'Когда привезли ещё товар, который уже есть в списке, запишите его здесь.',h_debts:'Сколько вы должны поставщикам.',h_exp:'Аренда, зарплата и другие траты.',tgold:'Обновите Telegram: эта версия не умеет сохранять данные.',loadfail:'Не удалось загрузить данные из Telegram.',retry:'Повторить',tgnote:'Данные хранятся в облаке Telegram вашего аккаунта.',used:'Занято места',full:'Хранилище заполнено. Последние изменения не сохранены.',copy:'Скопируйте весь этот текст и сохраните в надёжном месте.',paste:'Вставьте сюда текст копии.',login:'Логин',pass:'Пароль (не меньше 8 знаков)',enter:'Войти',reg:'Создать кабинет',out:'Выйти',cab:'Личный кабинет',wrong:'Неверный логин или пароль',taken:'Такой логин уже занят',short:'Логин от 3 знаков, пароль от 8',wait:'Слишком много попыток. Подождите 5 минут',offline:'Нет связи. Изменения ещё не сохранены — не закрывайте страницу.',conflict:'Данные изменены на другом устройстве. Они загружены заново — повторите последнюю операцию.',srvnote:'Данные сохраняются на сервере в вашем кабинете.',backup:'Резервная копия',bsave:'Сохранить копию в файл',bload:'Восстановить из файла',blast:'Последняя копия',never:'ещё не делали',bq:'Заменить все текущие данные данными из файла?',bbad:'Это не файл копии SAVDO AI',hist:'История закупок и оплат',debts:'Долги',supplier:'Поставщик',paid:'Оплачено, сум (пусто — оплачено полностью)',owe:'Долг поставщикам',needSup:'Укажите поставщика, чтобы записать долг',pay:'Оплатить',payq:'Сколько оплачиваете?',over:'Сумма больше долга или указана неверно',bought:'Куплено',paidw:'оплачено',home:'Главная',sale:'Продажа',goods:'Товары',stock:'Получил товар',exp:'Расходы',rev:'Выручка сегодня',gross:'Валовая прибыль',spent:'Расходы сегодня',oper:'Операционная прибыль',count:'Продаж сегодня',low:'Заканчиваются',expiring:'Сроки годности (30 дней)',none:'Пока ничего нет',last:'Последние продажи',ret:'Возврат',returned:'возвращено',find:'Название или штрихкод',add:'Добавить',cart:'Чек',total:'Итого',cash:'Наличными (остальное картой)',confirm:'Подтвердить продажу',newp:'Новый товар',name:'Название',code:'Штрихкод',unit:'Единица',price:'Цена продажи, сум',min:'Минимальный остаток',save:'Сохранить',left:'Остаток',product:'Товар',qty:'Количество',cost:'Закупочная цена за единицу, сум',until:'Годен до (если есть)',receive:'Принять товар',writeoff:'Списать',writeq:'Сколько списать из этой партии?',batches:'Партии',cat:'Категория расхода',sum:'Сумма, сум',addexp:'Записать расход',demo:'Заполнить примером',reset:'Удалить все данные',resetq:'Удалить все данные этого прототипа? Вернуть их нельзя.',retq:'Оформить возврат всей продажи?',bad:'Проверьте заполнение полей',noStock:'Недостаточно годного товара на складе',done:'Готово',dup:'Такой штрихкод уже есть',nf:'Товар не найден',losses:'Списания сегодня',pc:'шт',kg:'кг',l:'л',expired:'просрочено',note:'Прототип: данные хранятся только в этом браузере.',rent:'Аренда',salary:'Зарплата',util:'Коммунальные',transport:'Транспорт',other:'Другое',card:'картой',cashw:'наличными'},
+uz:{buy:'Sotib olingan narx (birligi), so‘m',markup:'Ustiga qo‘yilgan summa, so‘m',nowq:'Hozir qancha keldi (0 bo‘lishi mumkin)',add1:'Yangi mahsulot qo‘shish',newbtn:'+ Yangi mahsulot',empty:'Hali mahsulot yo‘q. «+ Yangi mahsulot» tugmasini bosing.',tap:'Chekka qo‘shish uchun mahsulotni bosing',search:'Nomi yoki shtrix-kod bo‘yicha qidirish',howq:'Qancha sotyapsiz?',chprice:'Narxni o‘zgartirish',newprice:'Yangi sotuv narxi, so‘m',bought1:'olingan',plus:'ustiga',sells:'sotiladi',h_sale:'Mahsulotlarni bosing, chekni tekshiring va sotuvni tasdiqlang.',h_goods:'Bu yerda mahsulot qo‘shasiz va ustama summani ko‘rasiz.',h_stock:'Ro‘yxatdagi mahsulotdan yana keltirilsa, shu yerga yozing.',h_debts:'Yetkazib beruvchilarga qarzingiz.',h_exp:'Ijara, ish haqi va boshqa xarajatlar.',tgold:'Telegramni yangilang: bu versiya ma’lumotni saqlay olmaydi.',loadfail:'Ma’lumotni Telegramdan yuklab bo‘lmadi.',retry:'Qayta urinish',tgnote:'Ma’lumot Telegram hisobingiz bulutida saqlanadi.',used:'Band joy',full:'Xotira to‘ldi. Oxirgi o‘zgarishlar saqlanmadi.',copy:'Bu matnni to‘liq nusxalab, ishonchli joyda saqlang.',paste:'Nusxa matnini shu yerga qo‘ying.',login:'Login',pass:'Parol (kamida 8 belgi)',enter:'Kirish',reg:'Kabinet yaratish',out:'Chiqish',cab:'Shaxsiy kabinet',wrong:'Login yoki parol noto‘g‘ri',taken:'Bu login band',short:'Login 3 belgidan, parol 8 belgidan',wait:'Urinishlar juda ko‘p. 5 daqiqa kuting',offline:'Aloqa yo‘q. O‘zgarishlar hali saqlanmadi — sahifani yopmang.',conflict:'Ma’lumot boshqa qurilmada o‘zgargan. Qayta yuklandi — oxirgi amalni takrorlang.',srvnote:'Ma’lumot serverdagi kabinetingizda saqlanadi.',backup:'Zaxira nusxa',bsave:'Nusxani faylga saqlash',bload:'Fayldan tiklash',blast:'Oxirgi nusxa',never:'hali olinmagan',bq:'Hozirgi barcha ma’lumot fayldagisi bilan almashtirilsinmi?',bbad:'Bu SAVDO AI nusxa fayli emas',hist:'Xarid va to‘lovlar tarixi',debts:'Qarzlar',supplier:'Yetkazib beruvchi',paid:'To‘langan, so‘m (bo‘sh — to‘liq to‘langan)',owe:'Yetkazib beruvchilarga qarz',needSup:'Qarzni yozish uchun yetkazib beruvchini kiriting',pay:'To‘lash',payq:'Qancha to‘laysiz?',over:'Summa qarzdan katta yoki noto‘g‘ri',bought:'Xarid',paidw:'to‘langan',home:'Bosh sahifa',sale:'Sotuv',goods:'Mahsulotlar',stock:'Tovar keldi',exp:'Xarajatlar',rev:'Bugungi tushum',gross:'Yalpi foyda',spent:'Bugungi xarajat',oper:'Operatsion foyda',count:'Bugungi sotuvlar',low:'Tugayapti',expiring:'Yaroqlilik muddati (30 kun)',none:'Hozircha hech narsa yo‘q',last:'Oxirgi sotuvlar',ret:'Qaytarish',returned:'qaytarilgan',find:'Nomi yoki shtrix-kod',add:'Qo‘shish',cart:'Chek',total:'Jami',cash:'Naqd (qolgani kartadan)',confirm:'Sotuvni tasdiqlash',newp:'Yangi mahsulot',name:'Nomi',code:'Shtrix-kod',unit:'Birlik',price:'Sotuv narxi, so‘m',min:'Minimal qoldiq',save:'Saqlash',left:'Qoldiq',product:'Mahsulot',qty:'Miqdori',cost:'Bir birlik xarid narxi, so‘m',until:'Yaroqlilik muddati (bo‘lsa)',receive:'Qabul qilish',writeoff:'Hisobdan chiqarish',writeq:'Bu partiyadan qancha chiqariladi?',batches:'Partiyalar',cat:'Xarajat turi',sum:'Summa, so‘m',addexp:'Xarajatni yozish',demo:'Namuna bilan to‘ldirish',reset:'Barcha ma’lumotni o‘chirish',resetq:'Prototipdagi barcha ma’lumot o‘chirilsinmi? Qaytarib bo‘lmaydi.',retq:'Butun sotuv qaytarilsinmi?',bad:'Maydonlarni tekshiring',noStock:'Omborda yaroqli mahsulot yetarli emas',done:'Tayyor',dup:'Bu shtrix-kod mavjud',nf:'Mahsulot topilmadi',losses:'Bugungi yo‘qotishlar',pc:'dona',kg:'kg',l:'l',expired:'muddati o‘tgan',note:'Prototip: ma’lumot faqat shu brauzerda saqlanadi.',rent:'Ijara',salary:'Ish haqi',util:'Kommunal',transport:'Transport',other:'Boshqa',card:'karta',cashw:'naqd'}
 };
 const fresh=()=>({lang:'ru',products:[],batches:[],sales:[],returns:[],writeoffs:[],expenses:[],purchases:[],payments:[]});
 // Открыт через сервер (http) — данные в личном кабинете; открыт как файл — в браузере.
@@ -234,6 +236,30 @@ function parseBackup(text){
   return {...d,lang:d.lang==='uz'?'uz':'ru'};
  }catch{return null}
 }
+const lastCost=pid=>db.batches.filter(b=>b.pid===pid).at(-1)?.cost;
+function createProduct({name,code,unit,cost,price,min,qty,until}){
+ if(!(cost>=0)||!(qty>=0)) return t('bad');
+ const err=addProduct(name,code,unit,price,min);if(err)return err;
+ const p=db.products.at(-1);p.cost=cost;save();
+ if(qty>0) return receive(p.id,qty,cost,until);
+}
+function setPrice(pid,price){
+ if(!(price>0))return t('bad');
+ prod(pid).price=price;save();
+}
+async function addToCart(pid){
+ const p=prod(pid),line=cart.find(i=>i.pid===pid);
+ let q=1000;
+ if(p.unit!=='pc'){
+  const v=await ask(t('howq')+' ('+t(p.unit)+')',{value:line?line.q/1000:1,cancel:true});
+  if(v===null)return;
+  q=toQ(v);
+ }else if(line) q=line.q+1000;
+ if(!(q>0))return say(t('bad'));
+ if(q>stockOf(pid,true))return say(t('noStock'));
+ if(line)line.q=q;else cart.push({pid,q});
+ render();
+}
 function demo(){
  if(db.products.length)return;
  const soon=new Date();soon.setDate(soon.getDate()+5);
@@ -262,16 +288,17 @@ const views={
  },
  sale(){
   const total=cart.reduce((s,i)=>s+amount(i.q,prod(i.pid).price),0);
-  return card(t('sale'),`<form id="fadd">${field('find',t('find'),'text','list="dl" autocomplete="off" required')}<datalist id="dl">${db.products.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>${field('sq',t('qty'),'number','step="0.001" min="0.001" value="1" required')}<button>${t('add')}</button></form>`)
-   +card(t('cart'),list(cart.map((i,n)=>`<div class="row"><span>${esc(prod(i.pid).name)} × ${fq(i.q)}</span><span>${money(amount(i.q,prod(i.pid).price))} <button class="sec" data-del="${n}" aria-label="×">×</button></span></div>`))
-   +(cart.length?`<div class="row big"><span>${t('total')}</span><span>${money(total)}</span></div><form id="fpay">${field('cash',t('cash'),'number',`min="0" max="${total}" step="1" value="${total}" required`)}<button>${t('confirm')}</button></form>`:''));
+  const tiles=db.products.map(p=>`<button class="sec tile" data-add="${p.id}" data-find="${esc((p.name+' '+p.code).toLowerCase())}"><b>${esc(p.name)}</b><br>${money(p.price)}<br><span class="muted">${t('left')}: ${fq(stockOf(p.id,true))} ${t(p.unit)}</span></button>`);
+  return card(t('cart'),list(cart.map((i,n)=>{const p=prod(i.pid);return `<div class="row"><span>${esc(p.name)} × ${fq(i.q)}<br>${money(amount(i.q,p.price))}</span><span>${p.unit==='pc'?`<button class="sec" data-minus="${n}" aria-label="-1">−</button> `:''}<button class="sec" data-add="${p.id}" aria-label="+1">+</button> <button class="sec" data-del="${n}" aria-label="×">×</button></span></div>`}))
+    +(cart.length?`<div class="row big"><span>${t('total')}</span><span>${money(total)}</span></div><form id="fpay">${field('cash',t('cash'),'number',`min="0" max="${total}" step="1" value="${total}" required`)}<button>${t('confirm')}</button></form>`:''))
+   +card(t('tap'),db.products.length?`<form id="fadd">${field('find',t('search'),'text','autocomplete="off"')}</form><div class="grid">${tiles.join('')}</div><button data-tab="goods">${t('newbtn')}</button>`:`<p>${t('empty')}</p><button data-tab="goods">${t('newbtn')}</button>`);
  },
  goods(){
-  return card(t('newp'),`<form id="fp">${field('pn',t('name'),'text','required')}${field('pc',t('code'))}<label>${t('unit')}<select id="pu">${['pc','kg','l'].map(u=>`<option value="${u}">${t(u)}</option>`).join('')}</select></label>${field('pp',t('price'),'number','min="1" step="1" required')}${field('pm',t('min'),'number','min="0" step="0.001" value="5" required')}<button>${t('save')}</button></form>`)
-   +card(t('goods'),list(db.products.map(p=>`<div class="row"><span>${esc(p.name)}<br><span class="muted">${esc(p.code)}</span></span><span>${money(p.price)}<br><span class="muted">${t('left')}: ${fq(stockOf(p.id))} ${t(p.unit)}</span></span></div>`)));
+  return card(t('add1'),`<form id="fp">${field('pn',t('name'),'text','required')}<label>${t('unit')}<select id="pu">${['pc','kg','l'].map(u=>`<option value="${u}">${t(u)}</option>`).join('')}</select></label>${field('pcost',t('buy'),'number','min="0" step="1" required')}${field('pmark',t('markup'),'number','step="1" required')}${field('pp',t('price'),'number','min="1" step="1" required')}${field('pq',t('nowq'),'number','min="0" step="0.001" value="0" required')}${field('pun',t('until'),'date')}${field('pm',t('min'),'number','min="0" step="0.001" value="5" required')}${field('pc',t('code'))}<button>${t('save')}</button></form>`)
+   +card(t('goods'),list(db.products.map(p=>{const c=lastCost(p.id)??p.cost;return `<div class="row"><span><b>${esc(p.name)}</b><br><span class="muted">${c===undefined?'':t('bought1')+' '+money(c)+' · '+t('plus')+' '+money(p.price-c)+' · '}${t('sells')} ${money(p.price)}<br>${t('left')}: ${fq(stockOf(p.id))} ${t(p.unit)}</span></span><button class="sec" data-price="${p.id}">${t('chprice')}</button></div>`})));
  },
  stock(){
-  return card(t('stock'),`<form id="fr"><label>${t('product')}<select id="rp" required>${options()}</select></label>${field('rq',t('qty'),'number','min="0.001" step="0.001" required')}${field('rc',t('cost'),'number','min="0" step="1" required')}${field('ru',t('until'),'date')}${field('rs',t('supplier'),'text','list="sl" autocomplete="off"')}<datalist id="sl">${supplierNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>${field('rpd',t('paid'),'number','min="0" step="1"')}<button>${t('receive')}</button></form>`)
+  return card(t('stock'),db.products.length?`<form id="fr"><label>${t('product')}<select id="rp" required><option value="">—</option>${options()}</select></label>${field('rq',t('qty'),'number','min="0.001" step="0.001" required')}${field('rc',t('buy'),'number','min="0" step="1" required')}${field('rm',t('markup'),'number','step="1" required')}${field('rprice',t('price'),'number','min="1" step="1" required')}${field('ru',t('until'),'date')}${field('rs',t('supplier'),'text','list="sl" autocomplete="off"')}<datalist id="sl">${supplierNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>${field('rpd',t('paid'),'number','min="0" step="1"')}<button>${t('receive')}</button></form>`:`<p>${t('empty')}</p><button data-tab="goods">${t('newbtn')}</button>`)
    +card(t('batches'),list(db.batches.filter(b=>b.left).map(b=>`<div class="row"><span>${esc(prod(b.pid).name)}: ${fq(b.left)} ${t(prod(b.pid).unit)}<br><span class="${isExpired(b)?'bad':'muted'}">${b.date} · ${money(b.cost)}${b.until?' · → '+b.until:''}${b.supplier?' · '+esc(b.supplier):''}</span></span><button class="sec" data-wo="${b.id}">${t('writeoff')}</button></div>`)));
  },
  debts(){
@@ -298,13 +325,16 @@ function render(){
   return;
  }
  $('#nav').innerHTML=Object.keys(views).map(k=>`<button data-tab="${k}" class="${k===tab?'on':''}">${t(k)}</button>`).join('');
- $('#main').innerHTML=views[tab]();
+ $('#main').innerHTML=(tab==='home'?'':`<p class="muted">${t('h_'+tab)}</p>`)+views[tab]();
 }
 const finish=err=>{say(err||t('done'));if(!err)render()};
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.closest('#fa')||b.closest('#dlg'))return;const d=b.dataset;
  if(d.tab){tab=d.tab;render()}
  else if(b.id==='lang'){db.lang=db.lang==='ru'?'uz':'ru';save();render()}
+ else if(d.add)await addToCart(d.add);
+ else if(d.minus!==undefined){const i=cart[+d.minus];if(i.q>1000)i.q-=1000;else cart.splice(+d.minus,1);render()}
+ else if(d.price){const v=await ask(t('newprice'),{value:prod(d.price).price,cancel:true});if(v!==null)finish(setPrice(d.price,Math.round(+v)))}
  else if(d.del!==undefined){cart.splice(+d.del,1);render()}
  else if(d.ret){if(await ask(t('retq'),{cancel:true})){refund(d.ret);render()}}
  else if(d.pay!==undefined){const v=await ask(t('payq'),{value:debtOf(d.pay),cancel:true});if(v!==null)finish(pay(d.pay,Number(v)))}
@@ -324,6 +354,21 @@ document.addEventListener('click',async e=>{
  else if(b.id==='demo'){demo();render()}
  else if(b.id==='reset'){if(await ask(t('resetq'),{cancel:true})){const lang=db.lang;db=fresh();db.lang=lang;cart=[];save();render()}}
 });
+// Купили + наценка = цена продажи: меняете любое поле, остальное считается само.
+document.addEventListener('input',e=>{
+ const id=e.target.id,el=x=>$('#'+x);
+ if(id==='find'){const q=e.target.value.toLowerCase();document.querySelectorAll('.tile').forEach(b=>b.hidden=!b.dataset.find.includes(q));return}
+ for(const [c,m,p] of [['pcost','pmark','pp'],['rc','rm','rprice']]){
+  if(![c,m,p].includes(id)||el(c).value==='')continue;
+  if(id===p){if(el(p).value!=='')el(m).value=el(p).value-el(c).value}
+  else if(el(m).value!=='')el(p).value=+el(c).value+ +el(m).value;
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id!=='rp'||!e.target.value)return;
+ const p=prod(e.target.value),c=lastCost(p.id)??p.cost;
+ $('#rc').value=c??'';$('#rprice').value=p.price;$('#rm').value=c===undefined?'':p.price-c;
+});
 document.addEventListener('change',async e=>{
  if(e.target.id!=='bfile'||!e.target.files[0])return;
  const text=await e.target.files[0].text();e.target.value='';restore(text);
@@ -337,17 +382,20 @@ document.addEventListener('submit',e=>{
  if(e.target.closest('#dlg'))return;
  e.preventDefault();const v=id=>$('#'+id).value.trim(),id=e.target.id;
  if(id==='fa')return auth(e.submitter?.value||'login').catch(()=>say(t('offline')));
- if(id==='fp')finish(addProduct(v('pn'),v('pc'),v('pu'),Math.round(+v('pp')),toQ(v('pm'))));
- if(id==='fr')finish(receive(v('rp'),toQ(v('rq')),Math.round(+v('rc')),v('ru'),v('rs'),v('rpd')===''?undefined:Math.round(+v('rpd'))));
+ if(id==='fp')finish(createProduct({name:v('pn'),code:v('pc'),unit:v('pu'),cost:Math.round(+v('pcost')),price:Math.round(+v('pp')),min:toQ(v('pm')),qty:toQ(v('pq')),until:v('pun')}));
+ if(id==='fr'){
+  const price=Math.round(+v('rprice')),pid=v('rp');
+  if(!(price>0))return say(t('bad'));
+  const err=receive(pid,toQ(v('rq')),Math.round(+v('rc')),v('ru'),v('rs'),v('rpd')===''?undefined:Math.round(+v('rpd')));
+  if(!err)setPrice(pid,price);
+  finish(err);
+ }
  if(id==='fe'){db.expenses.push({cat:v('ec'),sum:Math.round(+v('es')),date:day()});save();finish()}
  if(id==='fadd'){
   // USB-сканер вводит штрихкод и нажимает Enter — форма отправляется сама.
-  const s=v('find').toLowerCase(),p=db.products.find(p=>p.code===s||p.name.toLowerCase()===s),q=toQ(v('sq'));
-  if(!p)return say(t('nf'));
-  const have=cart.filter(i=>i.pid===p.id).reduce((a,i)=>a+i.q,0);
-  if(!(q>0))return say(t('bad'));
-  if(have+q>stockOf(p.id,true))return say(t('noStock'));
-  cart.push({pid:p.id,q});render();$('#find').focus();
+  const q=$('#find').value.trim().toLowerCase(),found=db.products.filter(p=>p.code===q||p.name.toLowerCase()===q);
+  if(!q||!found.length)return say(t('nf'));
+  addToCart(found[0].id);
  }
  if(id==='fpay'){const err=sell(cart,Math.round(+v('cash')));if(!err){cart=[]}finish(err)}
 });
