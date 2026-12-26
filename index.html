@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAVDO AI — прототип</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f4f6f5;color:#17211d}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0f6b4f;color:#fff}
+header button{background:#fff;color:#0f6b4f}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px;background:#fff;border-bottom:1px solid #dde3e0;position:sticky;top:0}
+nav button{background:none;color:#17211d;white-space:nowrap}
+nav button.on{background:#0f6b4f;color:#fff}
+main{max-width:760px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid #dde3e0;border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:17px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.grid .card{margin:0}
+.big{font-size:21px;font-weight:700}
+.muted{color:#66736d;font-size:13px}
+input,select,button{font:inherit;border-radius:8px;border:1px solid #c5cfca;padding:9px 11px}
+input,select{width:100%;background:#fff}
+label{display:block;margin-bottom:8px;font-size:13px;color:#66736d}
+button{cursor:pointer;background:#0f6b4f;color:#fff;border:0}
+button.sec{background:#e7eeeb;color:#17211d}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #eef1f0}
+.warn{color:#a35a00}.bad{color:#b3261e}
+dialog{border:0;border-radius:12px;padding:16px;width:min(92vw,420px)}
+dialog textarea{width:100%;height:140px;font:13px monospace;margin-bottom:8px}
+dialog input{margin-bottom:8px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#17211d;color:#fff;padding:10px 16px;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+<header><b>SAVDO AI</b><button id="lang"></button></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="msg" role="status"></div>
+<dialog id="dlg"><form method="dialog"><p id="dt"></p><input id="di"><textarea id="da"></textarea><button value="ok">OK</button> <button class="sec" value="no" id="dno">✕</button></form></dialog>
+<script>
+const KEY='savdo-proto-v1';
+const L={
+ru:{tgold:'Обновите Telegram: эта версия не умеет сохранять данные.',loadfail:'Не удалось загрузить данные из Telegram.',retry:'Повторить',tgnote:'Данные хранятся в облаке Telegram вашего аккаунта.',used:'Занято места',full:'Хранилище заполнено. Последние изменения не сохранены.',copy:'Скопируйте весь этот текст и сохраните в надёжном месте.',paste:'Вставьте сюда текст копии.',login:'Логин',pass:'Пароль (не меньше 8 знаков)',enter:'Войти',reg:'Создать кабинет',out:'Выйти',cab:'Личный кабинет',wrong:'Неверный логин или пароль',taken:'Такой логин уже занят',short:'Логин от 3 знаков, пароль от 8',wait:'Слишком много попыток. Подождите 5 минут',offline:'Нет связи. Изменения ещё не сохранены — не закрывайте страницу.',conflict:'Данные изменены на другом устройстве. Они загружены заново — повторите последнюю операцию.',srvnote:'Данные сохраняются на сервере в вашем кабинете.',backup:'Резервная копия',bsave:'Сохранить копию в файл',bload:'Восстановить из файла',blast:'Последняя копия',never:'ещё не делали',bq:'Заменить все текущие данные данными из файла?',bbad:'Это не файл копии SAVDO AI',hist:'История закупок и оплат',debts:'Долги',supplier:'Поставщик',paid:'Оплачено, сум (пусто — оплачено полностью)',owe:'Долг поставщикам',needSup:'Укажите поставщика, чтобы записать долг',pay:'Оплатить',payq:'Сколько оплачиваете?',over:'Сумма больше долга или указана неверно',bought:'Куплено',paidw:'оплачено',home:'Главная',sale:'Продажа',goods:'Товары',stock:'Приход',exp:'Расходы',rev:'Выручка сегодня',gross:'Валовая прибыль',spent:'Расходы сегодня',oper:'Операционная прибыль',count:'Продаж сегодня',low:'Заканчиваются',expiring:'Сроки годности (30 дней)',none:'Пока ничего нет',last:'Последние продажи',ret:'Возврат',returned:'возвращено',find:'Название или штрихкод',add:'Добавить',cart:'Чек',total:'Итого',cash:'Наличными (остальное картой)',confirm:'Подтвердить продажу',newp:'Новый товар',name:'Название',code:'Штрихкод',unit:'Единица',price:'Цена продажи, сум',min:'Минимальный остаток',save:'Сохранить',left:'Остаток',product:'Товар',qty:'Количество',cost:'Закупочная цена за единицу, сум',until:'Годен до (если есть)',receive:'Принять товар',writeoff:'Списать',writeq:'Сколько списать из этой партии?',batches:'Партии',cat:'Категория расхода',sum:'Сумма, сум',addexp:'Записать расход',demo:'Заполнить примером',reset:'Удалить все данные',resetq:'Удалить все данные этого прототипа? Вернуть их нельзя.',retq:'Оформить возврат всей продажи?',bad:'Проверьте заполнение полей',noStock:'Недостаточно годного товара на складе',done:'Готово',dup:'Такой штрихкод уже есть',nf:'Товар не найден',losses:'Списания сегодня',pc:'шт',kg:'кг',l:'л',expired:'просрочено',note:'Прототип: данные хранятся только в этом браузере.',rent:'Аренда',salary:'Зарплата',util:'Коммунальные',transport:'Транспорт',other:'Другое',card:'картой',cashw:'наличными'},
+uz:{tgold:'Telegramni yangilang: bu versiya ma’lumotni saqlay olmaydi.',loadfail:'Ma’lumotni Telegramdan yuklab bo‘lmadi.',retry:'Qayta urinish',tgnote:'Ma’lumot Telegram hisobingiz bulutida saqlanadi.',used:'Band joy',full:'Xotira to‘ldi. Oxirgi o‘zgarishlar saqlanmadi.',copy:'Bu matnni to‘liq nusxalab, ishonchli joyda saqlang.',paste:'Nusxa matnini shu yerga qo‘ying.',login:'Login',pass:'Parol (kamida 8 belgi)',enter:'Kirish',reg:'Kabinet yaratish',out:'Chiqish',cab:'Shaxsiy kabinet',wrong:'Login yoki parol noto‘g‘ri',taken:'Bu login band',short:'Login 3 belgidan, parol 8 belgidan',wait:'Urinishlar juda ko‘p. 5 daqiqa kuting',offline:'Aloqa yo‘q. O‘zgarishlar hali saqlanmadi — sahifani yopmang.',conflict:'Ma’lumot boshqa qurilmada o‘zgargan. Qayta yuklandi — oxirgi amalni takrorlang.',srvnote:'Ma’lumot serverdagi kabinetingizda saqlanadi.',backup:'Zaxira nusxa',bsave:'Nusxani faylga saqlash',bload:'Fayldan tiklash',blast:'Oxirgi nusxa',never:'hali olinmagan',bq:'Hozirgi barcha ma’lumot fayldagisi bilan almashtirilsinmi?',bbad:'Bu SAVDO AI nusxa fayli emas',hist:'Xarid va to‘lovlar tarixi',debts:'Qarzlar',supplier:'Yetkazib beruvchi',paid:'To‘langan, so‘m (bo‘sh — to‘liq to‘langan)',owe:'Yetkazib beruvchilarga qarz',needSup:'Qarzni yozish uchun yetkazib beruvchini kiriting',pay:'To‘lash',payq:'Qancha to‘laysiz?',over:'Summa qarzdan katta yoki noto‘g‘ri',bought:'Xarid',paidw:'to‘langan',home:'Bosh sahifa',sale:'Sotuv',goods:'Mahsulotlar',stock:'Kirim',exp:'Xarajatlar',rev:'Bugungi tushum',gross:'Yalpi foyda',spent:'Bugungi xarajat',oper:'Operatsion foyda',count:'Bugungi sotuvlar',low:'Tugayapti',expiring:'Yaroqlilik muddati (30 kun)',none:'Hozircha hech narsa yo‘q',last:'Oxirgi sotuvlar',ret:'Qaytarish',returned:'qaytarilgan',find:'Nomi yoki shtrix-kod',add:'Qo‘shish',cart:'Chek',total:'Jami',cash:'Naqd (qolgani kartadan)',confirm:'Sotuvni tasdiqlash',newp:'Yangi mahsulot',name:'Nomi',code:'Shtrix-kod',unit:'Birlik',price:'Sotuv narxi, so‘m',min:'Minimal qoldiq',save:'Saqlash',left:'Qoldiq',product:'Mahsulot',qty:'Miqdori',cost:'Bir birlik xarid narxi, so‘m',until:'Yaroqlilik muddati (bo‘lsa)',receive:'Qabul qilish',writeoff:'Hisobdan chiqarish',writeq:'Bu partiyadan qancha chiqariladi?',batches:'Partiyalar',cat:'Xarajat turi',sum:'Summa, so‘m',addexp:'Xarajatni yozish',demo:'Namuna bilan to‘ldirish',reset:'Barcha ma’lumotni o‘chirish',resetq:'Prototipdagi barcha ma’lumot o‘chirilsinmi? Qaytarib bo‘lmaydi.',retq:'Butun sotuv qaytarilsinmi?',bad:'Maydonlarni tekshiring',noStock:'Omborda yaroqli mahsulot yetarli emas',done:'Tayyor',dup:'Bu shtrix-kod mavjud',nf:'Mahsulot topilmadi',losses:'Bugungi yo‘qotishlar',pc:'dona',kg:'kg',l:'l',expired:'muddati o‘tgan',note:'Prototip: ma’lumot faqat shu brauzerda saqlanadi.',rent:'Ijara',salary:'Ish haqi',util:'Kommunal',transport:'Transport',other:'Boshqa',card:'karta',cashw:'naqd'}
+};
+const fresh=()=>({lang:'ru',products:[],batches:[],sales:[],returns:[],writeoffs:[],expenses:[],purchases:[],payments:[]});
+// Открыт через сервер (http) — данные в личном кабинете; открыт как файл — в браузере.
+// Три режима: внутри Telegram — облако Telegram; свой сервер — личный кабинет; иначе — этот браузер.
+let tg=window.Telegram?.WebApp?.initData?window.Telegram.WebApp:null;
+const SERVER=!tg&&location.protocol.startsWith('http')&&!location.hostname.endsWith('.github.io');
+let db=(SERVER||tg)?fresh():{...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}, tab='home', cart=[];
+let user=null, version=0, queue=Promise.resolve();
+const $=s=>document.querySelector(s), t=k=>L[db.lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const money=n=>n.toLocaleString('ru-RU')+(db.lang==='ru'?' сум':' so‘m');
+// Количество хранится в тысячных долях (целое число), деньги — в целых сумах.
+const toQ=v=>Math.round(Number(String(v).replace(',','.'))*1000);
+const fq=q=>(q/1000).toLocaleString('ru-RU',{maximumFractionDigits:3});
+const amount=(q,price)=>Math.round(q*price/1000);
+const prod=id=>db.products.find(p=>p.id===id);
+const isExpired=b=>b.until&&b.until<day();
+const stockOf=(id,sellable)=>db.batches.filter(b=>b.pid===id&&!(sellable&&isExpired(b))).reduce((s,b)=>s+b.left,0);
+const api=(method,url,body)=>fetch(url,{method,headers:{'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+ // --- Облако Telegram ---
+// Значение не длиннее 4096 знаков, поэтому данные режутся на куски.
+// Две ячейки «a» и «b» по очереди: пока новая запись не закончена, старая остаётся целой.
+const CHUNK=4000, MAXCHUNKS=500;
+let meta=null, ready=false;
+const cloud=(method,...args)=>new Promise((ok,no)=>tg.CloudStorage[method](...args,(err,val)=>err?no(new Error(err)):ok(val)));
+function split(text){
+ const parts=[];
+ for(let i=0;i<text.length;){
+  let end=Math.min(i+CHUNK,text.length);
+  const c=text.charCodeAt(end-1);if(end<text.length&&c>=0xD800&&c<=0xDBFF)end--;
+  parts.push(text.slice(i,end));i=end;
+ }
+ return parts;
+}
+const readMeta=async()=>JSON.parse(await cloud('getItem','meta')||'null');
+async function tgLoad(){
+ ready=false;cart=[];
+ try{
+  const m=await readMeta();let data=null;
+  if(m){
+   const keys=Array.from({length:m.n},(_,i)=>m.slot+i);let text='';
+   for(let i=0;i<keys.length;i+=50){
+    const part=keys.slice(i,i+50),values=await cloud('getItems',part);
+    for(const k of part){if(!values[k])throw new Error('missing');text+=values[k]}
+   }
+   data=JSON.parse(text);
+  }
+  meta=m;db={...fresh(),...data};ready=true;
+ }catch{meta=null}
+ render();
+}
+async function tgSave(){
+ const parts=split(JSON.stringify(db));
+ if(parts.length>MAXCHUNKS)return ask(t('full'));
+ const now=await readMeta();
+ // Изменено с другого устройства — не затираем.
+ if((now?.rev||0)!==(meta?.rev||0)){await tgLoad();return ask(t('conflict'))}
+ const slot=meta?.slot==='a'?'b':'a';
+ for(let i=0;i<parts.length;i++) if(!await cloud('setItem',slot+i,parts[i]))throw new Error('not stored');
+ const next={slot,n:parts.length,rev:(meta?.rev||0)+1};
+ if(!await cloud('setItem','meta',JSON.stringify(next)))throw new Error('not stored');
+ meta=next;
+}
+// Свои окна вместо prompt/confirm/alert: в Telegram они работают не везде.
+function ask(text,{value,area,cancel}={}){
+ const d=$('#dlg'),i=$('#di'),a=$('#da');
+ $('#dt').textContent=text;
+ i.hidden=value===undefined;i.value=value??'';
+ a.hidden=area===undefined;a.value=area??'';
+ $('#dno').hidden=!cancel;
+ d.returnValue='';d.showModal();
+ return new Promise(done=>d.addEventListener('close',()=>done(d.returnValue==='ok'?(area!==undefined?a.value:value!==undefined?i.value:true):null),{once:true}));
+}
+function save(){
+ if(tg){queue=queue.then(async()=>{if(!ready)return;try{await tgSave()}catch{ask(t('offline'))}});return}
+ if(!SERVER)return localStorage.setItem(KEY,JSON.stringify(db));
+ const owner=user;
+ queue=queue.then(async()=>{
+  if(!owner||owner!==user)return;
+  try{
+   const r=await api('PUT','/api/data',{version,data:db});
+   if(r.ok)version=(await r.json()).version;
+   else if(r.status===409){await load();ask(t('conflict'))}
+   else if(r.status===401)await load();
+   else ask(t('offline'));
+  }catch{ask(t('offline'))}
+ });
+}
+async function load(){
+ const r=await api('GET','/api/data');
+ cart=[];
+ if(r.ok){const j=await r.json();user=j.login;version=j.version;db={...fresh(),lang:db.lang,...j.data}}
+ else{user=null;db={...fresh(),lang:db.lang}}
+ render();
+}
+async function auth(action){
+ const r=await api('POST','/api/'+action,{login:$('#al').value,password:$('#ap').value});
+ if(r.ok){tab='home';return load()}
+ say(t((await r.json()).error)||t('bad'));
+}
+async function logout(){await queue;await api('POST','/api/logout',{});await load()}
+function say(m){const e=$('#msg');e.textContent=m;e.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>e.style.display='none',2500)}
+
+function addProduct(name,code,unit,price,min){
+ if(!name||!(price>0)||!(min>=0)) return t('bad');
+ if(code&&db.products.some(p=>p.code===code)) return t('dup');
+ db.products.push({id:uid(),name,code,unit,price,min});save();
+}
+function receive(pid,qty,cost,until,supplier='',paid){
+ if(!prod(pid)||!(qty>0)||!(cost>=0)) return t('bad');
+ const total=amount(qty,cost);
+ if(paid===undefined) paid=total;
+ if(!(paid>=0&&paid<=total)) return t('bad');
+ supplier=supplier.trim();
+ if(paid<total&&!supplier) return t('needSup');
+ // одно и то же имя в разном регистре — один поставщик
+ supplier=supplierNames().find(n=>n.toLowerCase()===supplier.toLowerCase())||supplier;
+ db.batches.push({id:uid(),pid,qty,left:qty,cost,until,date:day(),supplier});
+ db.purchases.push({id:uid(),supplier,pid,qty,total,paid,date:day()});save();
+}
+const supplierNames=()=>[...new Set(db.purchases.map(p=>p.supplier).filter(Boolean))];
+const debtOf=name=>db.purchases.filter(p=>p.supplier===name).reduce((s,p)=>s+p.total-p.paid,0);
+const totalDebt=()=>supplierNames().reduce((s,n)=>s+debtOf(n),0);
+// Оплата долга гасит самые старые покупки первыми.
+function pay(name,sum){
+ if(!(sum>0&&sum<=debtOf(name))) return t('over');
+ let rest=sum;
+ for(const p of db.purchases){
+  if(p.supplier!==name)continue;
+  const x=Math.min(rest,p.total-p.paid);p.paid+=x;rest-=x;
+ }
+ db.payments.push({supplier:name,sum,date:day()});save();
+}
+// FIFO: списываем из самых ранних годных партий. Сначала проверяем весь чек, потом меняем склад.
+function sell(items,cash){
+ const need={};
+ for(const i of items){if(!(i.q>0))return t('bad');need[i.pid]=(need[i.pid]||0)+i.q}
+ for(const pid in need) if(need[pid]>stockOf(pid,true)) return t('noStock')+': '+prod(pid).name;
+ const total=items.reduce((s,i)=>s+amount(i.q,prod(i.pid).price),0);
+ if(cash===undefined) cash=total;
+ if(!items.length||!(cash>=0&&cash<=total)) return t('bad');
+ const lines=items.map(i=>{
+  let rest=i.q,cost=0;const used=[];
+  for(const b of db.batches){
+   if(!rest)break;
+   if(b.pid!==i.pid||!b.left||isExpired(b))continue;
+   const q=Math.min(rest,b.left);b.left-=q;rest-=q;cost+=amount(q,b.cost);used.push({bid:b.id,q});
+  }
+  return {pid:i.pid,q:i.q,sum:amount(i.q,prod(i.pid).price),cost,used};
+ });
+ db.sales.push({id:uid(),date:day(),time:new Date().toTimeString().slice(0,5),lines,total,cash,card:total-cash});save();
+}
+function refund(sid){
+ const s=db.sales.find(x=>x.id===sid);
+ if(!s||db.returns.some(r=>r.sid===sid))return;
+ s.lines.forEach(l=>l.used.forEach(u=>db.batches.find(b=>b.id===u.bid).left+=u.q));
+ db.returns.push({sid,date:day(),total:s.total,cost:s.lines.reduce((a,l)=>a+l.cost,0)});save();
+}
+function writeOff(bid,q){
+ const b=db.batches.find(x=>x.id===bid);
+ if(!b||!(q>0&&q<=b.left))return t('bad');
+ b.left-=q;db.writeoffs.push({bid,q,cost:amount(q,b.cost),date:day()});save();
+}
+function summary(){
+ const d=day(),sum=(a,f)=>a.filter(x=>x.date===d).reduce((s,x)=>s+f(x),0);
+ const rev=sum(db.sales,s=>s.total)-sum(db.returns,r=>r.total);
+ const cogs=sum(db.sales,s=>s.lines.reduce((a,l)=>a+l.cost,0))-sum(db.returns,r=>r.cost);
+ const losses=sum(db.writeoffs,w=>w.cost),spent=sum(db.expenses,e=>e.sum);
+ return {rev,gross:rev-cogs,losses,spent,oper:rev-cogs-losses-spent,count:db.sales.filter(s=>s.date===d).length};
+}
+function backupText(){db.backup=day();save();return JSON.stringify(db)}
+function download(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));
+ a.download='savdo-kopiya-'+day()+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+// Сначала полностью проверяем файл, и только потом заменяем данные.
+function parseBackup(text){
+ try{
+  const d=JSON.parse(text);
+  const keys=Object.keys(fresh()).filter(k=>k!=='lang');
+  if(!keys.every(k=>Array.isArray(d[k])))return null;
+  const ids=new Set(d.products.map(p=>p.id));
+  if(!d.batches.every(b=>ids.has(b.pid)))return null;
+  if(!d.sales.every(x=>x.lines.every(l=>ids.has(l.pid))))return null;
+  return {...d,lang:d.lang==='uz'?'uz':'ru'};
+ }catch{return null}
+}
+function demo(){
+ if(db.products.length)return;
+ const soon=new Date();soon.setDate(soon.getDate()+5);
+ [['Молоко 1 л','4780000000011','pc',12000,10,20,9000,day(soon)],['Хлеб','4780000000028','pc',4000,5,30,3000,''],['Яблоки','','kg',18000,3,15,12000,'']].forEach(([n,c,u,p,m,q,cost,until])=>{
+  addProduct(n,c,u,p,toQ(m));receive(db.products.at(-1).id,toQ(q),cost,until);
+ });
+}
+
+const card=(title,body)=>`<div class="card"><h2>${title}</h2>${body}</div>`;
+const list=a=>a.length?a.join(''):`<div class="muted">${t('none')}</div>`;
+const options=()=>db.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+const field=(id,label,type='text',extra='')=>`<label>${label}<input id="${id}" type="${type}" ${extra}></label>`;
+
+const views={
+ home(){
+  const s=summary(),lim=new Date();lim.setDate(lim.getDate()+30);
+  const kpi=(k,v)=>`<div class="card"><div class="muted">${t(k)}</div><div class="big">${v}</div></div>`;
+  const low=db.products.filter(p=>stockOf(p.id,true)<=p.min).map(p=>`<div class="row"><span>${esc(p.name)}</span><span class="warn">${fq(stockOf(p.id,true))} ${t(p.unit)}</span></div>`);
+  const ex=db.batches.filter(b=>b.left&&b.until&&b.until<=day(lim)).map(b=>`<div class="row"><span>${esc(prod(b.pid).name)} — ${fq(b.left)} ${t(prod(b.pid).unit)}</span><span class="${isExpired(b)?'bad':'warn'}">${isExpired(b)?t('expired')+' ':''}${b.until}</span></div>`);
+  const last=db.sales.slice(-8).reverse().map(x=>{const r=db.returns.some(y=>y.sid===x.id);return `<div class="row"><span>${x.date} ${x.time}<br><span class="muted">${x.lines.map(l=>esc(prod(l.pid).name)+' × '+fq(l.q)).join(', ')}<br>${t('cashw')}: ${money(x.cash)}, ${t('card')}: ${money(x.card)}</span></span><span>${money(x.total)}<br>${r?`<span class="muted">${t('returned')}</span>`:`<button class="sec" data-ret="${x.id}">${t('ret')}</button>`}</span></div>`});
+  return `<div class="grid">${kpi('rev',money(s.rev))}${kpi('gross',money(s.gross))}${kpi('losses',money(s.losses))}${kpi('spent',money(s.spent))}${kpi('oper',money(s.oper))}${kpi('count',s.count)}${kpi('owe',money(totalDebt()))}</div>`
+   +card(t('low'),list(low))+card(t('expiring'),list(ex))+card(t('last'),list(last))
+   +card(t('backup'),`<p class="muted">${t('blast')}: ${db.backup?esc(db.backup):t('never')}</p><button id="bsave">${t('bsave')}</button> <button class="sec" id="bload">${t('bload')}</button><input id="bfile" type="file" accept=".json" hidden>`)
+   +(SERVER?card(t('cab'),`<p>${esc(user)}</p><button class="sec" id="out">${t('out')}</button>`):'')
+   +`<p class="muted">${tg?t('tgnote')+' '+t('used')+': '+Math.ceil(JSON.stringify(db).length/(CHUNK*MAXCHUNKS)*100)+'%':t(SERVER?'srvnote':'note')}</p>${db.products.length?'':`<button id="demo">${t('demo')}</button> `}<button class="sec" id="reset">${t('reset')}</button>`;
+ },
+ sale(){
+  const total=cart.reduce((s,i)=>s+amount(i.q,prod(i.pid).price),0);
+  return card(t('sale'),`<form id="fadd">${field('find',t('find'),'text','list="dl" autocomplete="off" required')}<datalist id="dl">${db.products.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>${field('sq',t('qty'),'number','step="0.001" min="0.001" value="1" required')}<button>${t('add')}</button></form>`)
+   +card(t('cart'),list(cart.map((i,n)=>`<div class="row"><span>${esc(prod(i.pid).name)} × ${fq(i.q)}</span><span>${money(amount(i.q,prod(i.pid).price))} <button class="sec" data-del="${n}" aria-label="×">×</button></span></div>`))
+   +(cart.length?`<div class="row big"><span>${t('total')}</span><span>${money(total)}</span></div><form id="fpay">${field('cash',t('cash'),'number',`min="0" max="${total}" step="1" value="${total}" required`)}<button>${t('confirm')}</button></form>`:''));
+ },
+ goods(){
+  return card(t('newp'),`<form id="fp">${field('pn',t('name'),'text','required')}${field('pc',t('code'))}<label>${t('unit')}<select id="pu">${['pc','kg','l'].map(u=>`<option value="${u}">${t(u)}</option>`).join('')}</select></label>${field('pp',t('price'),'number','min="1" step="1" required')}${field('pm',t('min'),'number','min="0" step="0.001" value="5" required')}<button>${t('save')}</button></form>`)
+   +card(t('goods'),list(db.products.map(p=>`<div class="row"><span>${esc(p.name)}<br><span class="muted">${esc(p.code)}</span></span><span>${money(p.price)}<br><span class="muted">${t('left')}: ${fq(stockOf(p.id))} ${t(p.unit)}</span></span></div>`)));
+ },
+ stock(){
+  return card(t('stock'),`<form id="fr"><label>${t('product')}<select id="rp" required>${options()}</select></label>${field('rq',t('qty'),'number','min="0.001" step="0.001" required')}${field('rc',t('cost'),'number','min="0" step="1" required')}${field('ru',t('until'),'date')}${field('rs',t('supplier'),'text','list="sl" autocomplete="off"')}<datalist id="sl">${supplierNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>${field('rpd',t('paid'),'number','min="0" step="1"')}<button>${t('receive')}</button></form>`)
+   +card(t('batches'),list(db.batches.filter(b=>b.left).map(b=>`<div class="row"><span>${esc(prod(b.pid).name)}: ${fq(b.left)} ${t(prod(b.pid).unit)}<br><span class="${isExpired(b)?'bad':'muted'}">${b.date} · ${money(b.cost)}${b.until?' · → '+b.until:''}${b.supplier?' · '+esc(b.supplier):''}</span></span><button class="sec" data-wo="${b.id}">${t('writeoff')}</button></div>`)));
+ },
+ debts(){
+  const rows=supplierNames().filter(n=>debtOf(n)>0).map(n=>`<div class="row"><span>${esc(n)}<br><span class="warn">${money(debtOf(n))}</span></span><button data-pay="${esc(n)}">${t('pay')}</button></div>`);
+  const hist=[...db.purchases.map(p=>({date:p.date,html:`${esc(p.supplier||'—')}<br><span class="muted">${p.date} · ${t('bought')}: ${esc(prod(p.pid).name)} × ${fq(p.qty)}</span>`,sum:p.total})),...db.payments.map(p=>({date:p.date,html:`${esc(p.supplier)}<br><span class="muted">${p.date} · ${t('paidw')}</span>`,sum:p.sum}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
+  return card(t('owe')+': '+money(totalDebt()),list(rows))+card(t('hist'),list(hist.map(h=>`<div class="row"><span>${h.html}</span><span>${money(h.sum)}</span></div>`)));
+ },
+ exp(){
+  return card(t('exp'),`<form id="fe"><label>${t('cat')}<select id="ec">${['rent','salary','util','transport','other'].map(k=>`<option value="${k}">${t(k)}</option>`).join('')}</select></label>${field('es',t('sum'),'number','min="1" step="1" required')}<button>${t('addexp')}</button></form>`)
+   +card(t('exp'),list(db.expenses.slice().reverse().map(e=>`<div class="row"><span>${t(e.cat)}<br><span class="muted">${e.date}</span></span><span>${money(e.sum)}</span></div>`)));
+ }
+};
+function render(){
+ document.documentElement.lang=db.lang;
+ $('#lang').textContent=db.lang==='ru'?'O‘zbekcha':'Русский';
+ if(tg&&!ready){
+  $('#nav').innerHTML='';
+  $('#main').innerHTML=card(t('loadfail'),`<button id="retry">${t('retry')}</button>`);
+  return;
+ }
+ if(SERVER&&!user){
+  $('#nav').innerHTML='';
+  $('#main').innerHTML=card(t('cab'),`<form id="fa">${field('al',t('login'),'text','autocomplete="username" required')}${field('ap',t('pass'),'password','autocomplete="current-password" required')}<button value="login">${t('enter')}</button> <button class="sec" value="register">${t('reg')}</button></form>`);
+  return;
+ }
+ $('#nav').innerHTML=Object.keys(views).map(k=>`<button data-tab="${k}" class="${k===tab?'on':''}">${t(k)}</button>`).join('');
+ $('#main').innerHTML=views[tab]();
+}
+const finish=err=>{say(err||t('done'));if(!err)render()};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.closest('#fa')||b.closest('#dlg'))return;const d=b.dataset;
+ if(d.tab){tab=d.tab;render()}
+ else if(b.id==='lang'){db.lang=db.lang==='ru'?'uz':'ru';save();render()}
+ else if(d.del!==undefined){cart.splice(+d.del,1);render()}
+ else if(d.ret){if(await ask(t('retq'),{cancel:true})){refund(d.ret);render()}}
+ else if(d.pay!==undefined){const v=await ask(t('payq'),{value:debtOf(d.pay),cancel:true});if(v!==null)finish(pay(d.pay,Number(v)))}
+ else if(d.wo){const v=await ask(t('writeq'),{value:'',cancel:true});if(v!==null)finish(writeOff(d.wo,toQ(v)))}
+ else if(b.id==='out')logout();
+ else if(b.id==='retry')tgLoad();
+ else if(b.id==='bsave'){
+  // Внутри Telegram файл не скачивается, поэтому копия — это текст.
+  if(!tg){download();render();return}
+  const text=backupText();render();
+  if(await ask(t('copy'),{area:text,cancel:true})!==null){try{await navigator.clipboard.writeText(text);say(t('done'))}catch{}}
+ }
+ else if(b.id==='bload'){
+  if(!tg)return $('#bfile').click();
+  const text=await ask(t('paste'),{area:'',cancel:true});if(text!==null)restore(text);
+ }
+ else if(b.id==='demo'){demo();render()}
+ else if(b.id==='reset'){if(await ask(t('resetq'),{cancel:true})){const lang=db.lang;db=fresh();db.lang=lang;cart=[];save();render()}}
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='bfile'||!e.target.files[0])return;
+ const text=await e.target.files[0].text();e.target.value='';restore(text);
+});
+async function restore(text){
+ const d=parseBackup(text);
+ if(!d)return say(t('bbad'));
+ if(await ask(t('bq'),{cancel:true})){db=d;cart=[];save();render();say(t('done'))}
+}
+document.addEventListener('submit',e=>{
+ if(e.target.closest('#dlg'))return;
+ e.preventDefault();const v=id=>$('#'+id).value.trim(),id=e.target.id;
+ if(id==='fa')return auth(e.submitter?.value||'login').catch(()=>say(t('offline')));
+ if(id==='fp')finish(addProduct(v('pn'),v('pc'),v('pu'),Math.round(+v('pp')),toQ(v('pm'))));
+ if(id==='fr')finish(receive(v('rp'),toQ(v('rq')),Math.round(+v('rc')),v('ru'),v('rs'),v('rpd')===''?undefined:Math.round(+v('rpd'))));
+ if(id==='fe'){db.expenses.push({cat:v('ec'),sum:Math.round(+v('es')),date:day()});save();finish()}
+ if(id==='fadd'){
+  // USB-сканер вводит штрихкод и нажимает Enter — форма отправляется сама.
+  const s=v('find').toLowerCase(),p=db.products.find(p=>p.code===s||p.name.toLowerCase()===s),q=toQ(v('sq'));
+  if(!p)return say(t('nf'));
+  const have=cart.filter(i=>i.pid===p.id).reduce((a,i)=>a+i.q,0);
+  if(!(q>0))return say(t('bad'));
+  if(have+q>stockOf(p.id,true))return say(t('noStock'));
+  cart.push({pid:p.id,q});render();$('#find').focus();
+ }
+ if(id==='fpay'){const err=sell(cart,Math.round(+v('cash')));if(!err){cart=[]}finish(err)}
+});
+if(tg){
+ tg.ready();tg.expand();
+ if(tg.isVersionAtLeast('6.9'))tgLoad();else $('#main').textContent=t('tgold');
+}
+else if(SERVER)load().catch(()=>{render();ask(t('offline'))});else render();
+</script>
+</body>
+</html>
